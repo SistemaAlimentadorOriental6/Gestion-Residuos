@@ -49,7 +49,7 @@ jobs:
 
           # Crear el entorno virtual si aún no existe
           if [ ! -d "env" ]; then
-            python3.10 -m venv env
+            python3.12 -m venv env
           fi
 
           # Activar entorno virtual
