@@ -1,4 +1,4 @@
-name: Django Gestión Tareas
+name: Django Gestión Residuos
 
 on:
   push:
@@ -30,31 +30,43 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
-      - name: Checkout code
+      - name: Obtener código del repositorio
         uses: actions/checkout@v4
 
-      - name: Copy project to server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          source: "."
-          target: "/var/www/Gerencia/Gesti-n-Tareas"
+      - name: Sincronizar directorio del proyecto
+        run: |
+          echo "Sincronizando archivos en /var/www/Gerencia/Gesti-n-Tareas..."
+          mkdir -p /var/www/Gerencia/Gesti-n-Tareas
+          # Sincroniza excluyendo el repositorio git y entornos virtuales previos
+          rsync -av --delete --exclude='.git' --exclude='env' --exclude='venv' ./ /var/www/Gerencia/Gesti-n-Tareas/
 
-      - name: Run migrations & restart service
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          script: |
-            cd /var/www/Gerencia/Gesti-n-Tareas
-            source env/bin/activate
-            pip install -r requirements.txt
-            python manage.py migrate --noinput
-            python manage.py collectstatic --noinput
-            sudo systemctl restart gestion-tareas.service
+      - name: Configurar entorno, dependencias y Django
+        run: |
+          cd /var/www/Gerencia/Gesti-n-Tareas
+
+          # Crear el entorno virtual si aún no existe
+          if [ ! -d "env" ]; then
+            python3.10 -m venv env
+          fi
+
+          # Activar entorno virtual
+          source env/bin/activate
+
+          # Actualizar paquetes
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+          # Migraciones y archivos estáticos
+          python manage.py migrate --noinput
+          python manage.py collectstatic --noinput
+
+          deactivate
+
+      - name: Reiniciar servicio systemd
+        run: |
+          echo "Reiniciando gestion-tareas.service..."
+          sudo systemctl restart gestion-tareas.service
+          sudo systemctl status gestion-tareas.service --no-pager
