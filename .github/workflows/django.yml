@@ -47,15 +47,17 @@ jobs:
         run: |
           cd /var/www/Gerencia/Gesti-n-Tareas
 
-          # Crear el entorno virtual si aún no existe
-          if [ ! -d "env" ]; then
+          # Si 'env' no existe o no corresponde a Python 3.12, se recrea
+          if [ ! -d "env" ] || ! env/bin/python --version 2>&1 | grep -q "3.12"; then
+            echo "Creando entorno virtual limpio con Python 3.12..."
+            rm -rf env
             python3.12 -m venv env
           fi
 
           # Activar entorno virtual
           source env/bin/activate
 
-          # Actualizar paquetes
+          # Actualizar paquetes e instalar dependencias
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
