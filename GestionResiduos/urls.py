@@ -16,11 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from GestionResiduos.views import formularioResiduos, login_view, logout_view, listadoAutorizaciones, registrosVigilantes, registrosSgi, agregarResiduoPrecio, listadoResiduosPrecios, actualizarResiduoPrecio, actualizarCostoTotal, actualizarRegistroVigilante, generarExcel, historialAutorizaciones
+from GestionResiduos.views import oidc_callback ,formularioResiduos, login_view, logout_view, listadoAutorizaciones, registrosVigilantes, registrosSgi, agregarResiduoPrecio, listadoResiduosPrecios, actualizarResiduoPrecio, actualizarCostoTotal, actualizarRegistroVigilante, generarExcel, historialAutorizaciones
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', login_view, name='login'),
+    path('oidc/callback/', oidc_callback, name='oidc_callback'),
     path('residuos/formularioResiduos', formularioResiduos, name='formularioResiduos'),
     path('residuos/listadoAutorizaciones', listadoAutorizaciones, name='listadoAutorizaciones'),
     path('residuos/registrosVigilantes', registrosVigilantes, name='registrosVigilantes'),
@@ -33,5 +34,4 @@ urlpatterns = [
     path('residuos/actualizarRegistroVigilante/<int:registro_id>/', actualizarRegistroVigilante, name='actualizarRegistroVigilante'),
     path('residuos/generarExcel/<int:registro_id>/', generarExcel, name='generarExcel'),
     path('residuos/historialAutorizaciones', historialAutorizaciones, name='historialAutorizaciones'),
-
 ]

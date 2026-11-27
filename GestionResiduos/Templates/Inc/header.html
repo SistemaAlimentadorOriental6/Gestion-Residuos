@@ -19,16 +19,14 @@
                     {% if user.username != '1036619811' %}
                         <a href="{% url 'registrosVigilantes' %}" class="link-header"><b>Mis registros</b></a>
                     {% else %}
-                        
-
-                        <div class="dropdown" >
+                        <div class="dropdown">
                             <a class="dropdown-toggle link-header" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                               <b>Listados</b>
                             </a>
                           
                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                                <li> <a href="{% url 'registrosSgi' %}" class="link-header">Mis registros</a> </li> 
-                                <li> <a href="{% url 'listadoResiduosPrecio' %}" class="link-header">Precios</a> </li>                
+                                <li><a href="{% url 'registrosSgi' %}" class="link-header">Mis registros</a></li> 
+                                <li><a href="{% url 'listadoResiduosPrecio' %}" class="link-header">Precios</a></li>                
                             </ul>
                         </div>
                     {% endif %}
@@ -39,9 +37,10 @@
                     <a href="{% url 'historialAutorizaciones' %}" class="link-header"><b>Historial Autorizaciones</b></a>
                 {% endif %}
 
-                
-
-                <a href="{% url 'logout' %}" class="link-header ms-3"><b>Cerrar sesión</b></a>
+                <a href="{{ REPORTEADOR_PORTAL_URL|default:'http://127.0.0.1:8000//usuarios/aplicaciones/' }}" class="link-header ms-3 text-success">
+                    <b>← Volver a Aplicaciones</b>
+                </a>
+                <a href="{% url 'logout' %}" class="link-header ms-3 text-danger"><b>Cerrar sesión</b></a>
             </ul>
         </div>
     </div>
