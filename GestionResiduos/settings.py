@@ -181,4 +181,4 @@ OIDC_POST_LOGOUT_REDIRECT_URI = os.getenv(
 REPORTEADOR_PORTAL_URL = os.getenv(
     "REPORTEADOR_PORTAL_URL",
     "https://reporteador.sao6.com.co/usuarios/aplicaciones/",
-) #"https://reporteador.sao6.com.co/usuarios/login/" REEMPLAZAR POR LA URL DE LOGIN DEL PORTAL DE REPORTES
+) 
