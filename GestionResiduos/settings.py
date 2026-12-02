@@ -158,16 +158,27 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Sesión independiente para no colisionar con reporteador ni las demás apps
 SESSION_COOKIE_NAME = "gestion_residuos_sessionid"
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
 
 # Configuración OIDC (Proveedor: Reporteador SAO6)
 OIDC_CLIENT_ID = os.getenv("OIDC_CLIENT_ID", "idadministrador")
 OIDC_CLIENT_SECRET = os.getenv("OIDC_CLIENT_SECRET", "clienteadministrador")
-OIDC_PROVIDER_BASE_URL = os.getenv("OIDC_PROVIDER_BASE_URL", "http://127.0.0.1:8000/o")
-OIDC_AUTHORIZE_URL = f"{OIDC_PROVIDER_BASE_URL}/authorize/"
-OIDC_TOKEN_URL = f"{OIDC_PROVIDER_BASE_URL}/token/"
-OIDC_USERINFO_URL = f"{OIDC_PROVIDER_BASE_URL}/userinfo/"
-OIDC_LOGOUT_URL = f"{OIDC_PROVIDER_BASE_URL}/logout/"
 
-OIDC_REDIRECT_URI = os.getenv("OIDC_REDIRECT_URI", "http://127.0.0.1:8003/oidc/callback/")
-OIDC_POST_LOGOUT_REDIRECT_URI = os.getenv("OIDC_POST_LOGOUT_REDIRECT_URI", "http://127.0.0.1:8000/usuarios/login/") #"https://reporteador.sao6.com.co/usuarios/login/" REEMPLAZAR POR LA URL DE LOGIN DEL PORTAL DE REPORTES
-REPORTEADOR_PORTAL_URL = os.getenv("REPORTEADOR_PORTAL_URL", "http://127.0.0.1:8000/aplicaciones/")
+# El proveedor OIDC es Reporteador, no Carrotaller
+OIDC_PROVIDER_BASE_URL = os.getenv("OIDC_PROVIDER_BASE_URL", "https://reporteador.sao6.com.co/o")
+OIDC_AUTHORIZE_URL = os.getenv("OIDC_AUTHORIZE_URL", f"{OIDC_PROVIDER_BASE_URL}/authorize/")
+OIDC_TOKEN_URL = os.getenv("OIDC_TOKEN_URL", f"{OIDC_PROVIDER_BASE_URL}/token/")
+OIDC_USERINFO_URL = os.getenv("OIDC_USERINFO_URL", f"{OIDC_PROVIDER_BASE_URL}/userinfo/")
+OIDC_LOGOUT_URL = os.getenv("OIDC_LOGOUT_URL", f"{OIDC_PROVIDER_BASE_URL}/logout/")
+
+# Rutas de retorno y cierre de sesión en producción (HTTPS)
+OIDC_REDIRECT_URI = os.getenv("OIDC_REDIRECT_URI", "https://gestion-residuos.sao6.com.co/oidc/callback/")
+OIDC_POST_LOGOUT_REDIRECT_URI = os.getenv(
+    "OIDC_POST_LOGOUT_REDIRECT_URI",
+    "https://reporteador.sao6.com.co/usuarios/login/",
+)
+REPORTEADOR_PORTAL_URL = os.getenv(
+    "REPORTEADOR_PORTAL_URL",
+    "https://reporteador.sao6.com.co/usuarios/aplicaciones/",
+) #"https://reporteador.sao6.com.co/usuarios/login/" REEMPLAZAR POR LA URL DE LOGIN DEL PORTAL DE REPORTES
